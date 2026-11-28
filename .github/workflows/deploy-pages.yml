@@ -31,6 +31,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Ensure Vite executable permission
+        run: |
+          ls -l node_modules/.bin/vite
+          chmod +x node_modules/.bin/vite
+          ls -l node_modules/.bin/vite
+
       - name: Build site
         run: npm run build
 
